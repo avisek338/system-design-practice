@@ -1,0 +1,25 @@
+functional requirements
+- upload file
+- download
+- automaticaly sync file across devices
+
+Non- Functional requirements
+- availability >> consistency
+- low latency upload and download (as low as possible)
+- support large files as 50 gb
+- high data integrity (sync accuracy)
+
+
+Core entities
+- File
+- FileMetadata
+- Users
+
+API
+
+POST /files
+Body : File & FileMetadata
+
+GET /files/:fileId -> File & FileMetadata
+
+GET /changes?since={timeStamp} -> [FileMetadata]
