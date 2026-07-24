@@ -1,0 +1,35 @@
+Functional requirements
+- Book ticket
+- View events
+- Search for events
+
+Non-Functional requirements
+- strong consistency for booking ticket & high availability for searching events
+- read >> write
+- scalability to hadle surges from popular events
+
+
+Core Entities
+- events
+- Venue
+- Performer
+- Ticket
+
+API
+
+GET /event/:eventId -> Event & Venue & Performer & Ticket []
+
+GET /search?term={term}&location={location}&type={type}&date={date}-> Partial< event []>
+
+POST /booking/reserve
+header: Bearer <jwt token>
+body:{
+  ticketId
+}
+
+POST /booking/confirm
+header: Bearer <jwt token>
+body:{
+   ticketId
+   paymentDetails(UPI,Card)
+}
